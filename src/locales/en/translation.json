@@ -56,5 +56,20 @@
   "gallery": {
     "label": "Through the lens",
     "title": "MOMENTS IN MOTION."
+  },
+  "contact": {
+    "label": "Get in touch",
+    "title": "LET'S CREATE SOMETHING UNFORGETTABLE.",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email address",
+    "emailPlaceholder": "you@email.com",
+    "event": "Event / Organization",
+    "eventPlaceholder": "Event or venue name",
+    "message": "Message",
+    "messagePlaceholder": "Tell me more about your proposal...",
+    "submit": "Send enquiry",
+    "bookingTitle": "Booking",
+    "description": "Organizing an event, festival or club night? Get in touch to discuss availability and collaboration opportunities."
   }
 }

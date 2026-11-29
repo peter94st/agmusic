@@ -1,0 +1,254 @@
+
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  ArrowUpRight,
+  Mail,
+  Music2,
+} from "lucide-react";
+import instagramIcon from "@/assets/icon/instagramIcon.png"
+import CustomIcon from "../layout/CustomIcon";
+
+export default function Contact() {
+  const { t } = useTranslation();
+
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    event: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const subject = encodeURIComponent(
+      `Booking request - ${form.event || "New enquiry"}`
+    );
+
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nEvent: ${form.event}\n\n${form.message}`
+    );
+
+    window.location.href =
+      `mailto:booking@nocturn.com?subject=${subject}&body=${body}`;
+  };
+
+  const inputClass = `
+    w-full bg-background
+    border border-border
+    px-4 py-4
+    text-sm text-foreground
+    placeholder:text-muted-foreground
+    outline-none
+    focus:border-primary
+    transition-colors
+  `;
+
+  return (
+    <section
+      id="contact"
+      className="bg-card py-24 md:py-32 scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto px-6">
+
+        {/* Heading */}
+        <div className="mb-16">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="w-8 h-[2px] bg-primary" />
+
+            <p className="font-mono text-xs text-primary uppercase tracking-[0.25em]">
+              {t("contact.label")}
+            </p>
+          </div>
+
+          <h2 className="
+            font-display uppercase
+            text-5xl md:text-7xl lg:text-8xl
+            leading-[0.9]
+            max-w-5xl
+          ">
+            {t("contact.title")}
+          </h2>
+        </div>
+
+        <div className="
+          grid grid-cols-1 lg:grid-cols-[1.4fr_0.6fr]
+          gap-16 lg:gap-24
+        ">
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-6">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+                  {t("contact.name")}
+                </label>
+
+                <input
+                  type="text"
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder={t("contact.namePlaceholder")}
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+                  {t("contact.email")}
+                </label>
+
+                <input
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder={t("contact.emailPlaceholder")}
+                  className={inputClass}
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+                {t("contact.event")}
+              </label>
+
+              <input
+                type="text"
+                name="event"
+                value={form.event}
+                onChange={handleChange}
+                placeholder={t("contact.eventPlaceholder")}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+                {t("contact.message")}
+              </label>
+
+              <textarea
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                placeholder={t("contact.messagePlaceholder")}
+                rows={5}
+                className={`${inputClass} resize-none`}
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="
+                inline-flex items-center gap-4
+                bg-primary text-primary-foreground
+                px-8 py-4
+                text-xs font-bold uppercase tracking-widest
+                hover:bg-white transition-colors
+              "
+            >
+              {t("contact.submit")}
+              <ArrowUpRight size={17} />
+            </button>
+
+          </form>
+
+          {/* Contact information */}
+          <div className="flex flex-col">
+
+            <div>
+              <h3 className="font-display text-3xl uppercase mb-5">
+                {t("contact.bookingTitle")}
+              </h3>
+
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {t("contact.description")}
+              </p>
+            </div>
+
+            <div className="mt-10 space-y-7">
+
+              <a
+                href="mailto:booking@nocturn.com"
+                className="flex items-center gap-4 group"
+              >
+                <Mail className="text-primary" size={20} />
+
+                <div>
+                  <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                    Email
+                  </p>
+
+                  <p className="text-sm group-hover:text-primary transition-colors">
+                    booking@nocturn.com
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href="https://instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4 group"
+              >
+                <CustomIcon
+                    source={instagramIcon}
+                    alt="Instagram Icon"
+                    size={6}
+                    invert={true}
+                />
+
+                <div>
+                  <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                    Instagram
+                  </p>
+
+                  <p className="text-sm group-hover:text-primary transition-colors">
+                    Instagram
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href="https://soundcloud.com/wyldhearts"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4 group"
+              >
+                <Music2 className="text-primary" size={20} />
+
+                <div>
+                  <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                    SoundCloud
+                  </p>
+
+                  <p className="text-sm group-hover:text-primary transition-colors">
+                    SoundCloud
+                  </p>
+                </div>
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}

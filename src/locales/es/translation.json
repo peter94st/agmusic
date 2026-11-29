@@ -56,5 +56,20 @@
   "gallery": {
     "label": "En imágenes",
     "title": "MOMENTOS EN MOVIMIENTO."
+  },
+  "contact": {
+    "label": "Hablemos",
+    "title": "CREEMOS ALGO INOLVIDABLE.",
+    "name": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "tu@email.com",
+    "event": "Evento / Organización",
+    "eventPlaceholder": "Nombre del evento o sala",
+    "message": "Mensaje",
+    "messagePlaceholder": "Cuéntame más sobre tu propuesta...",
+    "submit": "Enviar solicitud",
+    "bookingTitle": "Contrataciones",
+    "description": "¿Organizas un evento, festival o sesión? Contacta para consultar disponibilidad y propuestas de colaboración."
   }
 }
