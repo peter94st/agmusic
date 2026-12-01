@@ -1,13 +1,30 @@
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { motion } from "motion/react";
 import {
   ArrowUpRight,
   Mail,
   Music2,
 } from "lucide-react";
-import instagramIcon from "@/assets/icon/instagramIcon.png"
+
+import instagramIcon from "@/assets/icon/instagramIcon.png";
 import CustomIcon from "../layout/CustomIcon";
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 25,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -49,53 +66,79 @@ export default function Contact() {
     placeholder:text-muted-foreground
     outline-none
     focus:border-primary
+    focus-visible:ring-1 focus-visible:ring-primary
     transition-colors
   `;
 
   return (
     <section
       id="contact"
-      className="bg-card py-24 md:py-32 scroll-mt-20"
+      className="bg-card py-20 md:py-28 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Heading */}
-        <div className="mb-16">
+        <motion.div
+          variants={itemVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="mb-12 md:mb-16"
+        >
           <div className="flex items-center gap-4 mb-6">
             <span className="w-8 h-[2px] bg-primary" />
 
-            <p className="font-mono text-xs text-primary uppercase tracking-[0.25em]">
+            <p className="
+              font-mono text-xs text-primary
+              uppercase tracking-[0.25em]
+            ">
               {t("contact.label")}
             </p>
           </div>
 
           <h2 className="
             font-display uppercase
-            text-5xl md:text-7xl lg:text-8xl
+            text-5xl sm:text-6xl md:text-7xl lg:text-8xl
             leading-[0.9]
             max-w-5xl
           ">
             {t("contact.title")}
           </h2>
-        </div>
+        </motion.div>
 
         <div className="
           grid grid-cols-1 lg:grid-cols-[1.4fr_0.6fr]
-          gap-16 lg:gap-24
+          gap-14 lg:gap-24
         ">
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <motion.form
+            onSubmit={handleSubmit}
+            variants={itemVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="space-y-6"
+          >
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
               <div>
-                <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+                <label
+                  htmlFor="contact-name"
+                  className="
+                    block font-mono text-xs
+                    uppercase tracking-wider mb-3
+                  "
+                >
                   {t("contact.name")}
                 </label>
 
                 <input
+                  id="contact-name"
                   type="text"
                   name="name"
+                  autoComplete="name"
                   value={form.name}
                   onChange={handleChange}
                   placeholder={t("contact.namePlaceholder")}
@@ -105,13 +148,21 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+                <label
+                  htmlFor="contact-email"
+                  className="
+                    block font-mono text-xs
+                    uppercase tracking-wider mb-3
+                  "
+                >
                   {t("contact.email")}
                 </label>
 
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   value={form.email}
                   onChange={handleChange}
                   placeholder={t("contact.emailPlaceholder")}
@@ -119,14 +170,22 @@ export default function Contact() {
                   required
                 />
               </div>
+
             </div>
 
             <div>
-              <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+              <label
+                htmlFor="contact-event"
+                className="
+                  block font-mono text-xs
+                  uppercase tracking-wider mb-3
+                "
+              >
                 {t("contact.event")}
               </label>
 
               <input
+                id="contact-event"
                 type="text"
                 name="event"
                 value={form.event}
@@ -137,11 +196,18 @@ export default function Contact() {
             </div>
 
             <div>
-              <label className="block font-mono text-xs uppercase tracking-wider mb-3">
+              <label
+                htmlFor="contact-message"
+                className="
+                  block font-mono text-xs
+                  uppercase tracking-wider mb-3
+                "
+              >
                 {t("contact.message")}
               </label>
 
               <textarea
+                id="contact-message"
                 name="message"
                 value={form.message}
                 onChange={handleChange}
@@ -157,95 +223,127 @@ export default function Contact() {
               className="
                 inline-flex items-center gap-4
                 bg-primary text-primary-foreground
-                px-8 py-4
+                px-7 sm:px-8 py-4
                 text-xs font-bold uppercase tracking-widest
                 hover:bg-white transition-colors
+                focus-visible:outline-2
+                focus-visible:outline-primary
+                focus-visible:outline-offset-4
               "
             >
               {t("contact.submit")}
               <ArrowUpRight size={17} />
             </button>
 
-          </form>
+          </motion.form>
 
           {/* Contact information */}
-          <div className="flex flex-col">
+          <motion.aside
+            variants={itemVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="flex flex-col"
+          >
 
             <div>
               <h3 className="font-display text-3xl uppercase mb-5">
                 {t("contact.bookingTitle")}
               </h3>
 
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="
+                text-sm text-muted-foreground
+                leading-relaxed
+              ">
                 {t("contact.description")}
               </p>
             </div>
 
             <div className="mt-10 space-y-7">
 
+              {/* Email */}
               <a
                 href="mailto:booking@nocturn.com"
                 className="flex items-center gap-4 group"
               >
-                <Mail className="text-primary" size={20} />
+                <Mail className="text-primary shrink-0" size={20} />
 
                 <div>
-                  <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                  <p className="
+                    font-mono text-[10px]
+                    text-muted-foreground uppercase tracking-widest
+                  ">
                     Email
                   </p>
 
-                  <p className="text-sm group-hover:text-primary transition-colors">
+                  <p className="
+                    text-sm break-all
+                    group-hover:text-primary transition-colors
+                  ">
                     booking@nocturn.com
                   </p>
                 </div>
               </a>
 
+              {/* Instagram */}
               <a
                 href="https://instagram.com/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
                 <CustomIcon
-                    source={instagramIcon}
-                    alt="Instagram Icon"
-                    size={6}
-                    invert={true}
+                  source={instagramIcon}
+                  alt="Instagram"
+                  size={6}
+                  invert={true}
                 />
 
                 <div>
-                  <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                  <p className="
+                    font-mono text-[10px]
+                    text-muted-foreground uppercase tracking-widest
+                  ">
                     Instagram
                   </p>
 
-                  <p className="text-sm group-hover:text-primary transition-colors">
+                  <p className="
+                    text-sm
+                    group-hover:text-primary transition-colors
+                  ">
                     Instagram
                   </p>
                 </div>
               </a>
 
+              {/* SoundCloud */}
               <a
                 href="https://soundcloud.com/wyldhearts"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <Music2 className="text-primary" size={20} />
+                <Music2 className="text-primary shrink-0" size={20} />
 
                 <div>
-                  <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                  <p className="
+                    font-mono text-[10px]
+                    text-muted-foreground uppercase tracking-widest
+                  ">
                     SoundCloud
                   </p>
 
-                  <p className="text-sm group-hover:text-primary transition-colors">
+                  <p className="
+                    text-sm
+                    group-hover:text-primary transition-colors
+                  ">
                     SoundCloud
                   </p>
                 </div>
               </a>
 
             </div>
-
-          </div>
+          </motion.aside>
 
         </div>
       </div>
