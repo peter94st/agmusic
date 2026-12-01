@@ -23,7 +23,7 @@
     "title": "FEEL THE SOUND.",
     "description": "Una selección de sonidos electrónicos, ritmos hipnóticos y atmósferas diseñadas para perderse en la música.",
     "listen": "Escuchar sesión",
-    "playerTitle": "Reproductor de la última sesión en SoundCloud"
+    "playerTitle": "Última sesión en SoundCloud"
   },
   "events": {
     "label": "Alvaro Guillen En directo",
@@ -55,7 +55,12 @@
   },
   "gallery": {
     "label": "En imágenes",
-    "title": "MOMENTOS EN MOVIMIENTO."
+    "title": "MOMENTOS EN MOVIMIENTO.",
+    "openImage": "Ampliar fotografía",
+    "lightboxTitle": "Galería de fotografías",
+    "close": "Cerrar",
+    "previous": "Fotografía anterior",
+    "next": "Fotografía siguiente"
   },
   "contact": {
     "label": "Hablemos",
@@ -71,5 +76,12 @@
     "submit": "Enviar solicitud",
     "bookingTitle": "Contrataciones",
     "description": "¿Organizas un evento, festival o sesión? Contacta para consultar disponibilidad y propuestas de colaboración."
+  },
+  "footer": {
+    "description": "Sonidos hipnóticos. Atmósferas envolventes. Una experiencia más allá de la música.",
+    "navigation": "Explorar",
+    "follow": "Sígueme",
+    "rights": "Todos los derechos reservados.",
+    "backToTop": "Volver arriba"
   }
 }

@@ -23,7 +23,7 @@
     "title": "FEEL THE SOUND.",
     "description": "A selection of electronic sounds, hypnotic rhythms and atmospheres designed to get lost in the music.",
     "listen": "Listen to the set",
-    "playerTitle": "Latest SoundCloud session player"
+    "playerTitle": "Latest SoundCloud session"
   },
   "events": {
     "label": "Alvaro Guillen live",
@@ -55,7 +55,12 @@
   },
   "gallery": {
     "label": "Through the lens",
-    "title": "MOMENTS IN MOTION."
+    "title": "MOMENTS IN MOTION.",
+    "openImage": "Enlarge photograph",
+    "lightboxTitle": "Photo gallery",
+    "close": "Close",
+    "previous": "Previous photograph",
+    "next": "Next photograph"
   },
   "contact": {
     "label": "Get in touch",
@@ -71,5 +76,12 @@
     "submit": "Send enquiry",
     "bookingTitle": "Booking",
     "description": "Organizing an event, festival or club night? Get in touch to discuss availability and collaboration opportunities."
+  },
+  "footer": {
+    "description": "Hypnotic sounds. Immersive atmospheres. An experience beyond music.",
+    "navigation": "Explore",
+    "follow": "Follow me",
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top"
   }
 }
